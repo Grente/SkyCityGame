@@ -6,6 +6,7 @@ import {buildSailplane} from '../story/Ascent'
 import {Batch,type P} from '../story/Scenery'
 import {sin,cos,PI,random,smooth,type World} from '../world/World'
 import {boarding,winds,type Goal} from './Journey'
+import {launchDuration,launchPose,launchScale} from './Launch'
 
 const tau=PI*2,gold=0xf6bd61,bronze=0x955c30,teal=0x175862,ivory=0xffedc4
 type Motion=(t:number,f:number,active:boolean)=>void
@@ -18,6 +19,7 @@ function shadow(parent:T.Group,x:number,z:number){
   shade.scale.set(x,1,z)
   shade.material.opacity=.52
   parent.add(shade)
+  return shade
 }
 
 function aura(parent:T.Group,y:number){
@@ -244,7 +246,21 @@ function hullClearance({x,y,z}:T.Vector3){
   )
 }
 
-// Reuse the story models at garden scale. No actor registers a collider.
+// Only the parked glider occupies the pier. The same sections keep the
+// camera clear without treating the space behind the wings as solid.
+const gliderParts=[
+  [-3.1,5.45,-1.85,2.47,1.06], // fuselage
+  [-1.8,2.68,-.05,1.77,11],    // wings
+  [-8.45,-5.82,.44,2.54,3.85], // tail
+  [-7.7,.8,.35,1.1,2.48]       // booms
+].map(([lo,hi,bottom,top,width])=>new T.Box3(new T.Vector3(lo,bottom,-width),new T.Vector3(hi,top,width)))
+function gliderClearance(p:T.Vector3){
+  let d=Infinity
+  for(const part of gliderParts)d=Math.min(d,part.distanceToPoint(p))
+  return d
+}
+
+// Reuse the story models at garden scale.
 export function buildProps(w:World,renderer:T.WebGLRenderer){
   const layer=joint(w.scene)
   layer.name='Journey keepsakes'
@@ -316,19 +332,41 @@ export function buildProps(w:World,renderer:T.WebGLRenderer){
       root.rotation.y=-.32
       shadow(root,2.45,1.18)
       animate=knot(root)
+    }else if(g.id==='farewell'){
+      anchor=joint(root)
+      const hull=buildSailplane(anchor)
+      anchor.scale.setScalar(launchScale)
+      launchPose(anchor,0)
+      anchor.updateWorldMatrix(true,false)
+      for(const part of gliderParts){
+        const box=part.clone().applyMatrix4(anchor.matrixWorld)
+        const {x,z}=box.getCenter(new T.Vector3()),size=box.getSize(new T.Vector3())
+        // If tracking was enabled on the vacant deck, let the traveller step out.
+        const inside=box.clone().expandByVector(new T.Vector3(.35,0,.35))
+        inside.min.y-=1.88
+        w.volume(x,z,size.x,size.z,box.min.y,box.max.y,()=>
+          active?.root===root&&!inside.containsPoint(w.player)?[box.min.y,box.max.y]:undefined)
+      }
+      duration=launchDuration
+      const shade=shadow(root,6.9,3.3)
+      const keel=shadow(root,2.4,5.7)
+      animate=(_,f)=>{
+        launchPose(anchor,f)
+        hull.material.color.setScalar(1+1.12*w.night)
+        shade.position.z=keel.position.z=anchor.position.z
+      }
     }else{
-      const launch=g.id==='farewell'
       anchor=joint(root)
       buildSailplane(anchor)
       anchor.scale.setScalar(.182)
       shadow(root,3.98,2.39)
-      duration=launch?2.84:2.18
-      const flowers=launch?undefined:daisies(root,4)
+      duration=2.18
+      const flowers=daisies(root,4)
       animate=(t,f)=>{
         const fly=smooth(0,.73,f)
-        if(flowers)flowers.scale.setScalar(.12+.92*fly)
-        anchor.position.set(launch?21*f*f:-2.6*fly,.422+.035*sin(t*2)+(launch?13*f**1.54:2.4*fly),launch?-4*f:-1.3*fly)
-        anchor.rotation.set(.07*sin(t*1.3)+fly*.26,launch?.37:1.05+1.43*fly,.063+.25*fly)
+        flowers.scale.setScalar(.12+.92*fly)
+        anchor.position.set(-2.6*fly,.422+.035*sin(t*2)+2.4*fly,-1.3*fly)
+        anchor.rotation.set(.07*sin(t*1.3)+fly*.26,1.05+1.43*fly,.063+.25*fly)
       }
     }
 
@@ -343,7 +381,7 @@ export function buildProps(w:World,renderer:T.WebGLRenderer){
       const opacity=m.opacity,transparent=m.transparent
       m.forceSinglePass=true
       fades.push((value,f)=>{
-        if(object.name==='Contact patch'&&anchor!==root)value*=smooth(.56,0,f)
+        if(object.name==='Contact patch'&&anchor!==root)value*=smooth(g.id==='farewell' ? .22 : .56,0,f)
         m.opacity=value*opacity
         const blend=transparent||value<1
         if(m.transparent!==blend){m.transparent=blend;m.needsUpdate=true}
@@ -356,7 +394,8 @@ export function buildProps(w:World,renderer:T.WebGLRenderer){
     // Follow the swept wing and gondola in model space. A large radius around
     // the origin would hide the entire model when walking beside a wingtip.
     const at=new T.Vector3()
-    const aircraft=g.id==='ship'?{distanceToPoint:hullClearance}:anchor!==root?new T.Box3().setFromObject(anchor).applyMatrix4(
+    const aircraft=g.id==='ship'?{distanceToPoint:hullClearance}:
+      g.id==='farewell'?{distanceToPoint:gliderClearance}:anchor!==root?new T.Box3().setFromObject(anchor).applyMatrix4(
       anchor.matrixWorld.clone().invert()):undefined
     return {root,duration,closing:-1,update(t,f,current){
       animate(t,f,current)
@@ -370,7 +409,8 @@ export function buildProps(w:World,renderer:T.WebGLRenderer){
       const distance=aircraft?aircraft.distanceToPoint(anchor.worldToLocal(at.copy(c)))*anchor.scale.x:
         g.id==='storm'?Math.abs(c.z-at.z):Math.hypot(c.x-at.x,c.z-at.z,Math.max(0,c.y-at.y-h,at.y-c.y))
       const edge=aircraft||g.id==='storm' ? .32 : clearance
-      const fade=smooth(edge,edge+.52,distance)*smooth(1,.69,f)*(g.id==='storm'&&!current&&f===0?.56:1)
+      const fade=g.id==='farewell'?smooth(.14,.35,distance):
+        smooth(edge,edge+.52,distance)*smooth(1,.69,f)*(g.id==='storm'&&!current&&f===0?.56:1)
       root.visible=fade>.003
       for(const apply of fades)apply(fade,f)
     }}

@@ -34,7 +34,9 @@ npm run dev
 |一 · 从天而降的少女|拾起飞行石、查看照片、点亮矿石|
 |二 · 要塞与风暴|[登上朵拉的飞艇](docs/screenshots/chapter-2.jpg)、循光营救、沿桥依次穿过[三道风环](docs/screenshots/wind-gates.jpg)|
 |三 · 云上的庭园|移开滑翔机、接过园丁的花、在碑前献花|
-|四 · 最后的咒语|解开绳结、夺回飞行石、前往大树、让滑翔机起飞|
+|四 · 最后的咒语|解开绳结、夺回飞行石、前往大树、在南岸栈桥让滑翔机起飞|
+
+第四章在树下念完咒语后，可按 **E** 或点击「乘风前往南岸栈桥」，也可以沿光点步行过桥。[任务对白](docs/screenshots/pier-dialogue.jpg)在画面中间偏上。站在栈桥上再次互动，镜头会跟随[滑翔机起飞](docs/screenshots/pier-launch.jpg)，再转向极光下的浮岛。
 
 点小地图或按 **Tab** 打开[全图传送](docs/screenshots/atlas-keyboard.jpg)。可点岛面、十个地标或“传送到任务附近”。遇到障碍会寻找附近可站立的位置。风环需要步行或飞行穿过，其余任务在到达后互动完成。
 
@@ -101,7 +103,7 @@ npm run dev
 - `src/characters` 负责移动、守卫和碰撞。`src/audio` 用 Web Audio 合成环境声和互动音效，混合配乐与提示音。`src/ui` 与 `src/main.ts` 负责菜单、输入和资源释放。
 - `src/quest` 管理章节进度、任务道具和路线光点。`src/ui/Cartography.ts` 绘制岛图，`src/ui/Atlas.ts` 负责地图定位、传送和手册。`src/world/Secrets.ts` 负责十个彩蛋，`src/world/Puzzles.ts` 和 `src/ui/PuzzleView.ts` 负责五项挑战。
 - `python scripts/verify_quests.py --url dist/sky-city.html` 离线检查四章、续玩和十个彩蛋。`verify_atlas.py` 检查地图、重玩、操作指南和小屏布局，`verify_story.py` 检查剧情回顾。省略 `--url` 时连接本地开发服务。
-- `node scripts/verify_route.mjs` 检查全程步行路线，`node scripts/verify_teleport.mjs` 检查传送落点，`node scripts/check_secrets.mjs` 检查彩蛋互动及保存。
+- `node scripts/verify_route.mjs` 检查全程步行路线，`node scripts/verify_teleport.mjs` 检查传送落点，`node scripts/verify_launch.mjs` 检查滑翔机碰撞和跟拍构图，`node scripts/check_secrets.mjs` 检查彩蛋互动及保存。
 - `node scripts/check_birds.mjs` 采样飞行路线。`node scripts/check_altitude.mjs` 检查飞行环境声，`python scripts/verify_finale.py` 检查离线通关、极光镜头及重新开始。`python scripts/verify_music.py --url dist/sky-city.html` 和 `python scripts/verify_narration.py --url dist/sky-city.html` 检查离线配乐、开场及任务字幕、提示音与语音禁用状态。
 - 云素材已随项目提供。只有重新生成时才需要执行 `node scripts/clouds.mjs`。
 - 开发服务运行期间，可用装有 Python Playwright 和 Edge 的 Windows 电脑执行 `python scripts/verify.py`。测试将浏览器截图和性能数字写入 `.qa/check`。需要开发版的只读帧统计，不能直接对生产预览执行。

@@ -30,6 +30,8 @@ function goal(id:EventId,title:string,guide:string,x:number,z:number,radius:numb
   return {id,title,guide,result:narration[id].text,x,z,radius,landing:place(title,x+dx,z+dz,x,z)}
 }
 export const boarding=goal('ship','登上朵拉的飞艇','回到石路，向南走到岛边的木栈桥',0,193,7.8,0,pier.z-193)
+const roots=goal('roots','一同念出咒语','绕开晶体基座，从北门走向大树',0,-76,6.8,0,4.4)
+export const farewell=goal('farewell','让滑翔机起飞','去南岸栈桥，找到航灯旁的滑翔机',0,200,9.7,0,-9)
 
 // Each place holds one memory. Walking through the wind gates is the only
 // automatic step. The rest require an explicit action within reach.
@@ -52,8 +54,8 @@ export const routes=[
   [
     goal('rescue','解开绳结','穿过柱廊，到大厅东侧解开绳结',17,11.5,4.6,-1.5,3.5),
     goal('heart','夺回飞行石','向西回到正门，进大厅找蓝色晶体',0,-30,7.9,0,6.5),
-    goal('roots','一同念出咒语','绕开晶体基座，从北门走向大树',0,-76,6.8,0,4.4),
-    goal('farewell','让滑翔机起飞','回望大厅，在西侧草地找到滑翔机',-14,-58,5,0,-4)
+    roots,
+    farewell
   ]
 ]
 export const winds=[96,76,55]
@@ -96,6 +98,10 @@ export class Journey {
     else {this.index++;this.wind=0}
     this.save()
   }
+  canRideWind(w:World){
+    const p=w.player
+    return this.target===farewell&&Math.hypot(p.x-roots.x,p.z-roots.z,p.y-w.height(roots.x,roots.z))<roots.radius+1
+  }
   ready(w:World){
     const g=this.target
     if(!g)return false
@@ -131,6 +137,14 @@ export function nextTurn(p:Vector3,g:Goal):Place & {via?:string}{
   }
   if(g.id==='grave'&&p.z>13&&p.x> -9)return {x:-4,z:11.5,via:'绕过喷泉'}
   if(g.id==='heart'&&p.x>2&&p.z>0)return {x:0,z:11.5,via:'回到正门'}
+  if(g.id==='farewell'){
+    if(p.z<= -61)return {x:0,z:-53,via:'回到北门'}
+    if(p.z>= -33&&p.z< -20)return {x:p.x<0?-7:7,z:-18,via:'绕过基座'}
+    if(p.z>= -20&&p.z< -7)return {x:0,z:-4,via:'对准正门'}
+    if(p.z>= -7&&p.z<33)return {x:0,z:34,via:'走上长桥'}
+    if(p.z>=33&&p.z<117)return {x:0,z:118,via:'走过长桥'}
+    if(p.z>=117&&p.z<148)return {x:0,z:149,via:'穿过石门'}
+  }
   if(g.z< -48&&p.z<= -37&&p.z> -52&&Math.abs(p.x)<16){
     if(p.z> -44)return {x:0,z:-47,via:'穿过北门'}
     if(Math.abs(p.x)>2.5)return {x:0,z:p.z,via:'回到门中央'}

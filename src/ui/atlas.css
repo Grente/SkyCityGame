@@ -60,13 +60,22 @@ body[data-page=world] #audio{top:var(--pad);bottom:auto;left:auto;right:calc(var
 #action kbd{font-size:13px;line-height:20px;color:#204052;border-color:#856c3ea8;margin-right:11px}
 [data-page=world] #action.scenery:not(:empty){color:var(--cream);background:#0b3349d9;border:1px solid #f3dc9b9e;outline:0;border-radius:24px;font-weight:400;font-size:14px}
 #action.scenery kbd{color:#ffecbd;border-color:#fcf4d275}
-#memory{position:absolute;left:50%;bottom:5vh;transform:translateX(-50%);display:grid;gap:5px;text-align:center;max-width:min(42vw,520px);text-shadow:0 1px 4px #001c28;white-space:normal;background:linear-gradient(90deg,transparent,#102d40e8 11% 89%,transparent);padding:10px 3vw;line-height:1.55;min-width:min(36vw,445px);font-size:14px}
-#memory strong{color:var(--gold);letter-spacing:.08em}
+#memory{
+  position:absolute;left:50%;top:28%;transform:translate(-50%,-50%);pointer-events:none;
+  display:grid;justify-items:center;gap:.36em;text-align:center;text-wrap:balance;
+  width:min(51vw,680px,calc(100vw - 480px));padding:.72em clamp(28px,4vw,56px);
+  font-size:clamp(14px,1.24vw,19px);line-height:1.65;letter-spacing:.04em;
+  background:linear-gradient(90deg,transparent,#0a293dc9 13%,#102f44db 50%,#0a293dc9 87%,transparent);
+  text-shadow:0 1px 4px #001c28
+}
+#memory strong{display:flex;align-items:center;justify-content:center;gap:.85em;color:var(--gold);font-size:.93em;letter-spacing:.1em}
+#memory strong:before,#memory strong:after{content:'';width:2.8em;height:1px;background:linear-gradient(90deg,transparent,#ffdf9a)}
+#memory strong:after{rotate:180deg}
 [data-page=world] #notice{top:9%;max-width:min(45%,520px)}
 [data-page=world] #flight{top:var(--pad);font-size:12px;padding:9px 15px}
-@media(max-width:1050px){#shortcuts{grid-template-columns:auto auto}#memory{bottom:3vh;font-size:13px} [data-page=world] #action:not(:empty){bottom:20vh}}
+@media(max-width:1050px){#shortcuts{grid-template-columns:auto auto} [data-page=world] #action:not(:empty){bottom:20vh}}
 @media(max-width:850px),(pointer:coarse){#shortcuts{display:none}#taskCard{width:190px;padding:10px 11px}#goalTitle{margin:4px 0}#controls{z-index:4}
-[data-page=world] #flight{display:none}#memory{bottom:12vh;max-width:69vw;min-width:55vw;padding:8px 6vw}
+[data-page=world] #flight{display:none}
 [data-page=world] #action:not(:empty){bottom:26vh}}
 @media(max-width:700px),(max-height:560px){
  #expedition{--dial:clamp(92px,15vh,120px);gap:11px}#taskCard{width:171px;padding:8px 9px;border-radius:3px 9px 9px 3px}
@@ -77,13 +86,11 @@ body[data-page=world] #audio{top:var(--pad);bottom:auto;left:auto;right:calc(var
  [data-page=world] #tools #collection{min-width:70px;font-size:12px}
  body[data-page=world] #audio{right:var(--pad);top:calc(var(--pad) + 41px)}
  [data-page=world] #notice{left:auto;right:12px;top:calc(var(--pad) + 83px);transform:none;max-width:44vw;font-size:11px;padding:8px;border-radius:10px}
- #memory{font-size:12px;bottom:10vh;width:92%;max-width:92%;padding:7px 9vw}
  [data-page=world] #action:not(:empty){bottom:27vh;padding:12px 17px;font-size:14px}
  #beaconRange{font-size:11px}
 }
 @media(pointer:coarse){
   #action kbd{display:none}
-  [data-page=world] #memory{bottom:31vh}
   [data-page=world] #action:not(:empty){bottom:17vh}
   [data-page=world] #stick{left:var(--pad);bottom:14vh}
   [data-page=world] #pad{right:var(--pad);bottom:14vh}
@@ -91,7 +98,6 @@ body[data-page=world] #audio{top:var(--pad);bottom:auto;left:auto;right:calc(var
 @media(max-height:520px){
  #shortcuts{display:none}#goalHint{max-width:174px}#taskCard{width:185px}
  #expedition{--dial:85px}#minimap .mapLink{height:22px;min-width:54px;font-size:11px}
- #memory,[data-page=world] #memory{bottom:10px;max-width:46vw;min-width:0;padding:6px 3vw;line-height:1.4}
  [data-page=world] #action:not(:empty){bottom:28vh}
  [data-page=world] #stick,[data-page=world] #pad{bottom:17vh}
 }
@@ -109,12 +115,39 @@ body[data-page=world] #audio{top:var(--pad);bottom:auto;left:auto;right:calc(var
  [data-page=world] #action:not(:empty){bottom:calc(max(14vh,114px) + 108px)}
 }
 @media(pointer:coarse) and (orientation:portrait){
- [data-page=world] #memory{bottom:calc(var(--pad) + 45px);width:96vw;max-width:96vw;padding:5px 7vw;font-size:12px;line-height:1.45;text-wrap:balance}
- [data-page=world] #memory strong{display:none}
  [data-page=world] #stick,[data-page=world] #pad{bottom:max(14vh,114px)}
 }
-@media(pointer:fine) and (min-width:851px){
- [data-page=world] #interface:has(#memory:not(:empty)) #action:not(:empty){bottom:max(18vh,calc(5vh + 109px))}
+@media(max-width:850px),(max-height:560px){
+ #memory{width:calc(100vw - 432px);font-size:13px;line-height:1.5;padding:8px 24px}
+ #memory strong:before,#memory strong:after{width:1.55em}
+}
+@media(max-width:700px) and (min-height:521px){
+ /* Leave the map, mission card and touch targets unobstructed. */
+ #memory{top:max(35%,calc(clamp(92px,15vh,120px) + 169px));width:min(98vw,490px);padding:8px 8vw}
+}
+@media(max-height:520px){
+ #memory{top:28%;width:clamp(186px,100vw - 408px,510px);font-size:12px;line-height:1.45;gap:2px;padding:6px 16px}
+}
+@media(max-height:520px),(min-width:701px) and (max-height:560px){
+ [data-page=world] #notice{top:6px;left:50%;right:auto;transform:translateX(-50%);max-width:40vw;font-size:11px;padding:5px 10px}
+}
+@media(max-width:700px) and (orientation:portrait) and (max-height:680px){
+ #expedition{--dial:74px;gap:8px}
+ #taskCard{padding:6px 8px}
+ #memory{top:max(36%,233px);width:96vw;line-height:1.45;gap:2px;font-size:12px;padding:6px 7vw}
+}
+@media(pointer:coarse) and (orientation:portrait) and (max-height:560px){
+ [data-page=world] #action:not(:empty){bottom:36vh}
+ [data-page=world] #stick,[data-page=world] #pad{bottom:16vh}
+}
+#interface.launching #memory{
+ top:max(14%,65px);width:min(56vw,670px);padding:.52em 3vw
+}
+@media(max-width:700px) and (min-height:521px){
+ #interface.launching #memory{top:max(17%,102px);width:96vw;padding:6px 8vw}
+}
+@media(max-height:520px){
+ #interface.launching #memory{top:15%;width:55vw;padding:4px 2vw}
 }
 @media(pointer:coarse) and (max-height:410px) and (orientation:landscape){
  :root{--pad:12px}
@@ -123,5 +156,4 @@ body[data-page=world] #audio{top:var(--pad);bottom:auto;left:auto;right:calc(var
  #goalTitle{margin:1px 0}
  [data-page=world] #stick,[data-page=world] #pad{bottom:56px}
  [data-page=world] #stick{transform-origin:left bottom;transform:scale(.86)}
- [data-page=world] #notice{top:calc(var(--pad) + 80px);max-width:27vw}
 }

@@ -115,13 +115,51 @@ function rise(parent:T.Group){
   }
 }
 
+/** The two-seat canopy sits in a notch in the leading edge. Bake the panes,
+ * brass ribs and skids into the same mesh so they fade with the airframe. */
+function cockpit(m:Batch){
+  const brass=0xefaf50,oak=0x693727,teal=0x14566a
+  const hoops=[
+    [.28,.79,.94],[.69,.98,1.39],[1.31,1.03,1.54],[2.28,1.04,1.56],
+    [3.13,1.01,1.41],[3.85,.88,1.03],[4.38,.63,.53]
+  ]
+  const rim=(i:number,a:number):P=>{
+    const [x,r,h]=hoops[i]
+    return [x,.04+h*sin(a*PI),r*cos(a*PI)]
+  }
+  for(let i=0;i<hoops.length;i++){
+    if(i%3===0||i===1||i===5)m.rope(brass,.047,12,t=>rim(i,t))
+    if(!i)continue
+    for(let j=0;j<12;j++){
+      const a=j/12,b=(j+1)/12,k=Math.min(j,11-j)
+      const glass=[0x16465c,0x20617a,0x398ca1,0x7ec6d1,0x95dae2,0x62acc8][k]
+      m.face(tone(glass,i===5?.81:1),rim(i-1,a),rim(i,a),rim(i,b),rim(i-1,b))
+    }
+    for(const a of [0,.5,1])m.beam(brass,rim(i-1,a),rim(i,a),.05)
+  }
+  for(const i of [0,hoops.length-1])for(let j=0;j<12;j++)
+    m.face(teal,[hoops[i][0],.04,0],rim(i,j/12),rim(i,(j+1)/12))
+  m.beam(teal,[-3.1,-.41,0],[.6,-.34,0],.29,1.03,16)
+  m.beam(0xffecbc,[.6,-.34,0],[3.4,-.34,0],1.03,1.03,16)
+  m.beam(0xffecbc,[3.4,-.34,0],[4.62,-.31,0],1.03,.58,16)
+  m.beam(brass,[4.61,-.31,0],[4.74,-.31,0],.61,.55,16)
+  m.beam(0xcb422a,[4.74,-.31,0],[5.43,-.31,0],.55,.09,16)
+  for(const s of [-1,1]){
+    m.beam(teal,[.59,-.32,1.035*s],[3.4,-.32,1.035*s],.069)
+    m.beam(teal,[3.4,-.32,1.035*s],[4.63,-.31,.58*s],.069)
+    for(const x of [.1,2.68])m.beam(oak,[x,-.82,.48*s],[x-.52,-1.76,.79*s],.082)
+    m.beam(oak,[-1.58,-1.76,.79*s],[2.87,-1.76,.79*s],.09)
+    m.beam(brass,[2.87,-1.76,.79*s],[3.56,-1.46,.79*s],.093,.05)
+  }
+}
+
 /** Light sailplane with a swept gull wing, open ribs, twin tail booms and a wind pennant. */
 export function buildSailplane(parent:T.Group){
   const m=new Batch()
   const oak=0x6f3c28,teal=0x176775,gold=0xfbb444,cream=0xffefbf,red=0xc74127
   for(const s of [-1,1]){
     const wing=(u:number,v:number):P=>[
-      2.68-2.9*u*u-(4.45-3.62*u**1.73)*v,
+      2.68-2.9*u*u-(4.45-3.62*u**1.73)*v-2.55*smooth(.24,.095,u)*(1-v),
       .38+.58*sin(PI*u)+u**5*1.33+.33*sin(PI*v)*(1-u)-v*.16,11*s*u]
     for(let i=0;i<18;i++){
       const u=i/18,b=(i+1)/18
@@ -136,19 +174,16 @@ export function buildSailplane(parent:T.Group){
     const strut:P=[-.7,-1.02,.58*s]
     m.beam(oak,strut,wing(.62,0),.056)
     m.beam(oak,strut,wing(.62,.79),.056)
-    m.beam(oak,[.85,1.77,0],wing(.71,.36),.025)
+    m.beam(oak,[-.21,1.99,0],wing(.71,.36),.025)
     m.beam(oak,wing(.21,.39),[-7.63,.51,2.31*s],.18,.084,8)
     m.face(teal,[-5.82,.48,2.31*s],[-7.95,.47,2.31*s],[-8.32,2.28,2.31*s],[-7.23,2.12,2.31*s])
     m.face(gold,[-7.23,2.12,2.31*s],[-8.32,2.28,2.31*s],[-8.45,2.54,2.31*s])
     m.face(cream,[-6.25,.51,0],[-6.95,.54,3.84*s],[-8.13,.53,3.53*s],[-7.89,.5,0])
-    m.beam(oak,[-.15,-1.11,.38*s],[-2.71,-1.48,.39*s],.09)
   }
-  m.beam(teal,[-3.1,-.41,0],[2,-.28,0],.29,1.03,12)
-  m.beam(cream,[2,-.28,0],[3.73,-.32,0],1.03,.41,12)
-  m.beam(red,[3.73,-.32,0],[4.49,-.31,0],.42,.04,10)
-  m.beam(oak,[-1.56,.32,0],[.85,1.77,0],.07)
-  m.beam(oak,[2.5,.36,0],[.85,1.77,0],.07)
-  m.face(red,[.85,1.77,0],[-2.08,1.44,0],[-1.48,1.91,0],[-2.47,2.25,0])
+  cockpit(m)
+  m.beam(oak,[-1.56,.32,0],[-.21,1.99,0],.07)
+  m.beam(oak,[.09,.36,0],[-.21,1.99,0],.07)
+  m.face(red,[-.21,1.99,0],[-3.14,1.66,0],[-2.54,2.13,0],[-3.53,2.47,0])
   return m.finish(parent,'Wind swift')
 }
 

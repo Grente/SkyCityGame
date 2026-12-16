@@ -103,8 +103,8 @@ dd{text-align:right;margin:0}
 #finaleText strong{display:block;margin-top:.35em;font:500 clamp(24px,4.4vh,44px)/1.5 "Songti SC",SimSun,serif;letter-spacing:.27em;padding-left:.27em}
 #leaveFinale{position:absolute;top:var(--pad);right:var(--pad);gap:4px;background:#0928399e;border:1px solid #ffe2a357;border-radius:30px;padding:9px 14px;font-size:13px}
 #leaveFinale svg{width:16px;height:17px}
-#interface.showingSky>:not(#finale,dialog){visibility:hidden}
-#interface:not(.showingSky) #leaveFinale{display:none}
+#interface.launching>:not(#finale,#memory,dialog),#interface.showingSky>:not(#finale,dialog){visibility:hidden}
+#interface:not(.showingSky,.launching) #leaveFinale{display:none}
 #done{width:100%;padding:11px;margin-top:15px;border-radius:2px;letter-spacing:.22em}
 #touch,#flight,#action:empty,#notice:empty,#flight:empty,[data-page=title] :is(#tools,#return),body:not([data-page=world]) :is(#action,#flight,#touch),body:not([data-page=title]) #title,body:not([data-page=film]) #film,[data-page=film] #tools,#interface.hidden{display:none}
 body.flying #flight{display:flex;top:4.2vh;bottom:auto}

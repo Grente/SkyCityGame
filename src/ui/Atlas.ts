@@ -211,7 +211,7 @@ export function buildAtlas(w:World,journey:Journey,secrets:ReturnType<typeof bui
           (dy>0?'向下降落':'向上飞行'):turn.via?'向'+dir+turn.via:turnBack?'转身向'+dir:'向'+dir+'前进'
         const next=instruction+(at?'':' · '+Math.round(dist)+' 米')
         const hint=at?(touch.matches?'轻触画面下方的互动按钮':'按 E 或点击下方按钮互动'):
-          Math.hypot(dx,dz)>52?'跟随光点，或点小地图传送':g.guide
+          Math.hypot(dx,dz)>52?(g.id==='farewell'?'前往南岸栈桥，可点小地图传送':'跟随光点，或点小地图传送'):g.guide
         if(stamp!==next+hint){
           stamp=next+hint
           el('goalHint').textContent=hint

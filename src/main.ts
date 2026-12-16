@@ -14,7 +14,8 @@ import {grading} from './core/FilmGrade'
 import {el,icon,layout,times} from './ui/Interface'
 import {buildStory} from './story/Story'
 import {buildSecrets} from './world/Secrets'
-import {Journey,chapterLabel,pier,type Destination} from './quest/Journey'
+import {Journey,chapterLabel,pier,farewell,type Destination} from './quest/Journey'
+import {launchDuration,launchView} from './quest/Launch'
 import {buildTrail} from './quest/Trail'
 import {buildProps} from './quest/Props'
 import {buildAtlas} from './ui/Atlas'
@@ -147,8 +148,8 @@ function boot(){
   function syncMission(){
     focus=undefined
     el('action').textContent=''
-    // In free exploration the ship is back in port, even on a completed save.
-    props.show(journey.target,page==='world'&&(!journey.target||journey.chapter===0))
+    // Keep the airship out of the glider's flight path until free exploration.
+    props.show(journey.target,page==='world'&&finaleTime<0&&(!journey.target||journey.chapter===0))
     atlas.refresh()
   }
   function travel(d:Destination,task=false){
@@ -164,7 +165,8 @@ function boot(){
     if(d===pier||(task&&journey.current?.id==='ship'))hero.look(0,-78)
     if(task){
       const id=journey.current?.id
-      if(id&&['photo','ore','glider','grave','rescue','farewell'].includes(id))hero.look(0,65)
+      if(id==='farewell')hero.look(0,34)
+      if(id&&['photo','ore','glider','grave','rescue'].includes(id))hero.look(0,65)
       if(!journey.tracking){journey.tracking=true;syncMission()}
     }
     hero.update(0,keys)
@@ -192,6 +194,7 @@ function boot(){
     // Let the task response play before offering a nearby scenery action.
     ambientAfter=time+1.6
     const cleared=journey.done||journey.chapter!==ch
+    if(journey.done)finaleTime=0
     syncMission()
     audio.chime(ch,cleared)
     notify('')
@@ -203,7 +206,6 @@ function boot(){
         setHour(3,false,true)
         keys.clear()
         jumpQueued=false
-        finaleTime=0
         el('finale').hidden=false
       }
     }
@@ -212,23 +214,24 @@ function boot(){
     if(finaleTime<0)return
     finaleTime=-1
     el('finale').hidden=true
-    el('interface').classList.remove('showingSky')
+    el('interface').classList.remove('launching','showingSky')
+    syncMission()
     camera.fov=60
     camera.updateProjectionMatrix()
     hero.update(0,keys)
     renderer.shadowMap.needsUpdate=true
   }
   function ending(dt:number){
-    const t=finaleTime+=dt
-    if(t>=10.9){leaveFinale();return}
-    // Conceal both cuts, with the glider still visible for its launch.
-    const wide=t>=2.85&&t<10.26
+    const t=finaleTime+=dt,sky=t-launchDuration
+    if(sky>=8.05){leaveFinale();return}
+    const wide=sky>=0&&sky<7.41
     const blend=(at:number)=>1-smooth(0,.62,Math.abs(t-at))
-    el('skyFade').style.opacity=String(Math.max(blend(2.85),blend(10.26)))
-    el('finaleText').style.opacity=String(smooth(3.75,5.1,t)*smooth(9.78,9.1,t))
+    el('skyFade').style.opacity=String(Math.max(blend(launchDuration),blend(launchDuration+7.41)))
+    el('finaleText').style.opacity=String(smooth(.9,2.25,sky)*smooth(6.93,6.25,sky))
+    el('interface').classList.toggle('launching',sky<0)
     el('interface').classList.toggle('showingSky',wide)
-    if(wide)farewellView(camera,(t-2.85)/7.41)
-    else if(camera.fov!==60){camera.fov=60;camera.updateProjectionMatrix()}
+    if(sky<0)launchView(w,t/launchDuration)
+    else if(wide)farewellView(camera,sky/7.41)
   }
   function resize(){
     const scale=[.8,1,1.45][w.quality]
@@ -363,6 +366,7 @@ function boot(){
   }
   function interact(){
     if(journey.ready(w))accomplish()
+    else if(journey.canRideWind(w)&&time>=ambientAfter)travel(farewell.landing,true)
     else if(focus){
       audio.focusSound()
       notify(focus.action(),4)
@@ -549,7 +553,8 @@ function boot(){
     // from the centre of the ramp. A straight walk reaches the gangway.
     const pos=hero.position
     const dockView=smooth(30,7,Math.hypot(pos.x,pos.z-pier.z,pos.y-4))*smooth(.18,.84,camera.getWorldDirection(facing).z)
-    const wide=T.MathUtils.clamp(T.MathUtils.radToDeg(2*Math.atan(1.32/camera.aspect)),60,120)
+    const span=journey.target===farewell ? .87 : 1.32
+    const wide=T.MathUtils.clamp(T.MathUtils.radToDeg(2*Math.atan(span/camera.aspect)),60,120)
     const fov=60+(wide-60)*dockView
     if(camera.fov!==fov){camera.fov=fov;camera.updateProjectionMatrix()}
     // A short key tap may start and finish between two rendered frames.
@@ -566,10 +571,11 @@ function boot(){
       if(d<item.range&&d<distance){nearest=item;distance=d}
     }
     focus=time>=ambientAfter?nearest:undefined
-    const label=active?.title||focus?.label||''
+    const ride=time>=ambientAfter&&journey.canRideWind(w)
+    const label=ride?'乘风前往南岸栈桥':active?.title||focus?.label||''
     if(el('action').dataset.label!==label||!el('action').textContent&&label){
       el('action').dataset.label=label
-      el('action').classList.toggle('scenery',!active)
+      el('action').classList.toggle('scenery',!active&&!ride)
       el('action').innerHTML=label?'<kbd>E</kbd>'+label:''
     }
     if(document.body.classList.toggle('flying',hero.flying)!==(el('quickFly').dataset.active==='true')){
