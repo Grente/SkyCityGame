@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<script id="local-entry">
+if (location.protocol === 'file:') {
+  // Cancel server-only module requests before opening the offline copy.
+  window.stop()
+  location.replace('./dist/sky-city.html')
+}
+</script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#3b88ae">
+<link rel="icon" href="/mark.svg"><title>LAPUTA · The Lost Kingdom — 天空之城</title>
+<style>html,body{margin:0;overflow:hidden;background:#74bce7} canvas{display:block}</style>
+</head>
+<body>
+<div id="interface"></div>
+<script type="module" src="/src/main.ts"></script>
+</body></html>
+

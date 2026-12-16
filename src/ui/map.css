@@ -1,0 +1,87 @@
+/* Atlas and journal share the same chart and landing controls. */
+#atlas{--chart:min(84dvh,calc(94vw - 302px),810px);color:var(--cream);border:1px solid #ffe4a1b5;border-radius:19px;max-width:98vw;max-height:96dvh;padding:0;overflow:hidden;background:#102f42;box-shadow:0 26px 90px #031c30ae}
+#atlas::backdrop{background:#0318299e;backdrop-filter:blur(8px)}
+#mapLayout{display:flex;align-items:center;background:radial-gradient(ellipse at top,#20566a,#0b283b)}
+#islandChart{position:relative;width:var(--chart);height:var(--chart);overflow:hidden;cursor:crosshair;isolation:isolate}
+#islandChart img{width:100%;height:100%;pointer-events:none;display:block}
+#islandChart .magnetic{width:27px;height:27px;line-height:26px;top:2.5%}
+#mapFeedback{font-size:12px;white-space:nowrap;position:absolute;bottom:3%;left:50%;transform:translateX(-50%);background:#0b2c41df;border:1px solid #f0e0b878;padding:7px 13px;border-radius:24px;pointer-events:none}
+#mapBook{height:var(--chart);display:flex;flex-direction:column;width:clamp(302px,25vw,375px)}
+#mapBook header{padding:22px 22px 11px;display:flex;align-items:center;justify-content:space-between;color:#ffedc1}
+#mapBook header span{font:600 clamp(22px,3.1vh,33px) 'SimSun',serif;letter-spacing:.14em}
+#closeAtlas{width:35px;height:35px;border-radius:50%;background:#ffffff0c;border:1px solid #ffe8b25e}
+#sheets{display:flex;justify-content:space-between;margin:0 22px;border-bottom:1px solid #fae8b542}
+#sheets button{font-size:14px;height:42px;position:relative;letter-spacing:.04em}
+#sheets button[aria-pressed=true]:after{content:'';position:absolute;background:#f5d18a;bottom:-1px;height:2px;width:100%}
+#pageNotes{padding:19px 22px 24px;min-height:0;overflow-y:auto;touch-action:pan-y;scrollbar-width:thin;scrollbar-color:#fce7a755 transparent;overscroll-behavior:contain}
+#interface #pageNotes button{touch-action:pan-y}
+#pageNotes p{margin:5px 0;font-size:13px;color:#d1e5e9;line-height:1.62}
+#pageNotes h3{font-weight:500;font-size:15px;color:#ffe7b3;letter-spacing:.12em;margin:17px 0 12px}
+#pageNotes h3:first-child{margin-top:0}
+#pageNotes .current{display:grid;gap:3px}
+#pageNotes .current small{color:#ffdc96;font-size:13px}
+#pageNotes .current b{font-size:19px;letter-spacing:.07em;margin-top:7px}
+#pageNotes .primary{background:linear-gradient(100deg,#ffefc3,#ffdb96);color:#11374a;display:flex;width:100%;gap:9px;font-size:14px;font-weight:600;letter-spacing:.06em;border-radius:6px;margin-top:7px;min-height:43px}
+#pageNotes .primary svg{width:17px}
+#pageNotes .quiet{display:flex;width:100%;padding:12px 0 0;color:#ecd9b0;font-size:13px}
+#quickPlaces{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#quickPlaces button,#chapList button{background:#dbfaef0e;border:1px solid #fff4be36;font-size:13px;gap:6px;height:37px;border-radius:5px}
+#quickPlaces button:hover,#chapList button[aria-pressed=true]{border-color:#efd098bf;background:#ffde9d18}
+#quickPlaces svg{width:16px;color:#ffdf9f}
+#chapList{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+#chapList button{font-size:12px}
+#pageNotes ol{list-style:none;margin:0;padding:0}
+#pageNotes li{border-top:1px solid #fbe5a626;padding:12px 0;display:flex;gap:12px;align-items:flex-start}
+#pageNotes li b{font-weight:500;font-size:15px}
+#pageNotes li i{flex:none;display:grid;place-items:center;border:1px solid currentColor;border-radius:50%;width:24px;height:24px;font:600 11px Cinzel,serif}
+#pageNotes li i svg{width:15px;height:15px}
+#pageNotes li p{margin:3px 0 0}
+#pageNotes .past i{color:#8ce2ca}
+#pageNotes .now{color:var(--gold)}
+#pageNotes .future{color:#bdd2d8}
+#pageNotes li button{align-self:center;margin-left:auto;white-space:nowrap;color:#ffe5ab}
+#islandChart .mapPin,#islandChart .eggPin{position:absolute;transform:translate(-50%,-50%);width:16px;height:16px;border-radius:50%;background:#123a46;box-shadow:0 0 0 1px #15354991,0 1px 5px #143e4b88;border:2px solid #fff1c0}
+#islandChart .mapPin:before{content:'';width:5px;height:5px;background:#ffd27c;rotate:45deg}
+#islandChart .mapPin span{position:absolute;left:34px;border:1px solid #fff3c36e;background:#173d43e0;box-shadow:0 1px 5px #0b304963;font-size:12px;line-height:1.3;padding:4px 8px;white-space:nowrap;border-radius:5px;text-shadow:0 1px 2px #163d53}
+#islandChart .mapPin span:before{content:'';position:absolute;top:50%;right:100%;width:23px;border-bottom:1px solid #fff8d2;pointer-events:none}
+#islandChart .pin0 span{left:calc(var(--chart) * .065 + 16px)}
+#islandChart .pin0 span:before{width:calc(var(--chart) * .065 + 5px)}
+#islandChart :is(.pin1,.pin4,.pin6,.pin7) span{left:auto;right:34px}
+#islandChart :is(.pin1,.pin4,.pin6,.pin7) span:before{left:100%;right:auto}
+#islandChart .pin7 span{right:17px}
+#islandChart .pin8 span{left:17px}
+#islandChart :is(.pin7,.pin8) span:before{width:11px}
+#islandChart .eggPin{width:23px;height:23px;background:#0e665f}
+#islandChart .eggPin svg{width:15px;height:15px}
+#islandChart .goalPin{height:18px;width:18px}
+#islandChart button:hover{z-index:5;filter:brightness(1.32)}
+#islandChart #onMap{width:19px;height:23px}
+@media(max-width:760px) and (min-height:520px),(max-aspect-ratio:9/10){
+  #atlas{--chart:min(93vw,52dvh);border-radius:13px;min-width:min(93vw,414px);max-width:95vw}
+  #mapLayout{flex-direction:column;width:min(93vw,60dvh + 60px)}
+  #mapBook{width:100%;height:calc(93dvh - var(--chart))}
+  #mapBook header{padding:0}
+  #mapBook header span{display:none}
+  #closeAtlas{position:absolute;top:9px;right:9px;background:#143547d9;z-index:4}
+  #sheets{margin:0 17px}
+  #pageNotes{padding:10px 17px 20px}
+  #pageNotes .current b{font-size:16px;margin-top:3px}
+  #pageNotes p{margin:2px 0}
+  #pageNotes .primary{min-height:36px;margin-top:5px}
+}
+@media(max-height:519px) and (min-aspect-ratio:9/10){
+ #atlas{--chart:min(92dvh,52vw)}
+ #mapBook{width:min(42vw,310px)}
+ #mapBook header{padding:5px 12px}
+ #mapBook header span{font-size:17px}
+ #sheets{margin:0 11px}
+ #sheets button{height:30px;font-size:12px}
+ #pageNotes{padding:10px}
+ #pageNotes .current b{font-size:16px;margin:1px 0}
+}
+@media(max-width:820px),(max-height:565px){
+ #islandChart .mapPin span{font-size:10px;padding:3px 5px}
+ #islandChart .mapPin{width:12px;height:12px}
+ #mapFeedback{font-size:10px;padding:4px 8px}
+ #islandChart .magnetic{width:19px;height:19px;line-height:17px;font-size:11px}
+}

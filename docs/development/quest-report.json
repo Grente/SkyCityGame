@@ -1,0 +1,130 @@
+{
+  "browser": "159.0.4402.55",
+  "url": "dist/sky-city.html",
+  "steps": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13
+  ],
+  "rings": [
+    1,
+    2,
+    3
+  ],
+  "secrets": [
+    "pinwheel",
+    "carp",
+    "balloon",
+    "orrery",
+    "owl"
+  ],
+  "layouts": {
+    "desktop": {
+      "#minimap": {
+        "x": 29.4375,
+        "y": 29.4375,
+        "width": 151.1875,
+        "height": 151.1875
+      },
+      "#taskCard": {
+        "x": 29.4375,
+        "y": 197.625,
+        "width": 230.390625,
+        "height": 119.6875
+      },
+      "#controls": {
+        "x": 29.4375,
+        "y": 578.5625,
+        "width": 242.015625,
+        "height": 112
+      }
+    },
+    "mobile": {
+      "#minimap": {
+        "x": 16,
+        "y": 16,
+        "width": 120,
+        "height": 120
+      },
+      "#taskCard": {
+        "x": 16,
+        "y": 147,
+        "width": 171,
+        "height": 100.09375
+      },
+      "#controls": {
+        "x": 16,
+        "y": 794,
+        "width": 124,
+        "height": 34
+      }
+    },
+    "narrow": {
+      "#minimap": {
+        "x": 16,
+        "y": 16,
+        "width": 92,
+        "height": 92
+      },
+      "#taskCard": {
+        "x": 16,
+        "y": 119,
+        "width": 171,
+        "height": 100.09375
+      },
+      "#controls": {
+        "x": 16,
+        "y": 520,
+        "width": 124,
+        "height": 34
+      }
+    }
+  },
+  "screenshots": [
+    "world-start",
+    "atlas-keyboard",
+    "chapter-1",
+    "photo",
+    "ore",
+    "chapter-2",
+    "signal",
+    "wind-gates",
+    "resume",
+    "chapter-3",
+    "gardener",
+    "grave",
+    "chapter-4",
+    "crystal",
+    "roots",
+    "farewell",
+    "world-complete",
+    "secret-pinwheel",
+    "secret-carp",
+    "secret-balloon",
+    "secret-orrery",
+    "secret-owl",
+    "atlas-collected",
+    "mobile-world",
+    "mobile-atlas",
+    "mobile-arrival",
+    "narrow-world",
+    "narrow-atlas",
+    "narrow-arrival"
+  ],
+  "errors": [],
+  "passed": true,
+  "resumed": {
+    "step": 5,
+    "wind": 1
+  }
+}

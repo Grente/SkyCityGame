@@ -1,0 +1,33 @@
+{
+  "benchmarks": {
+    "opening": {
+      "fps": 30.3,
+      "medianMs": 35.0,
+      "p95ms": 53.8,
+      "draws": 150.0,
+      "triangles": 619568.0
+    },
+    "low": {
+      "fps": 33.8,
+      "medianMs": 34.7,
+      "p95ms": 35.5,
+      "draws": 118.0,
+      "triangles": 589110.0
+    },
+    "high": {
+      "fps": 16.2,
+      "medianMs": 53.1,
+      "p95ms": 103.5,
+      "draws": 191.0,
+      "triangles": 807354.0
+    },
+    "medium": {
+      "fps": 22.1,
+      "medianMs": 51.8,
+      "p95ms": 68.6,
+      "draws": 160.0,
+      "triangles": 726659.0
+    }
+  },
+  "errors": []
+}

@@ -1,0 +1,649 @@
+{
+  "url": "dist/sky-city.html",
+  "browser": "159.0.4402.55",
+  "tests": {
+    "landscape": {
+      "screenshots": [
+        "title",
+        "world",
+        "help",
+        "journal",
+        "map",
+        "arrival",
+        "reward",
+        "photography"
+      ],
+      "boxes": {
+        "title": {
+          "#storyStart": {
+            "x": 86.578125,
+            "y": 191.49871826171875,
+            "width": 210,
+            "height": 44
+          },
+          "#enter": {
+            "x": 59.453125,
+            "y": 239.1358642578125,
+            "width": 81.625,
+            "height": 40
+          },
+          "#recap": {
+            "x": 165.453125,
+            "y": 239.01939392089844,
+            "width": 81.625,
+            "height": 40.00001525878906
+          },
+          "#options": {
+            "x": 271.453125,
+            "y": 238.80621337890625,
+            "width": 52.25,
+            "height": 40
+          }
+        },
+        "world": {
+          "#minimap": {
+            "x": 12,
+            "y": 12,
+            "width": 74,
+            "height": 74
+          },
+          "#taskCard": {
+            "x": 12,
+            "y": 94,
+            "width": 174,
+            "height": 90.09375
+          },
+          "#how": {
+            "x": 12,
+            "y": 344,
+            "width": 124,
+            "height": 34
+          },
+          "#collection": {
+            "x": 688,
+            "y": 12,
+            "width": 64,
+            "height": 33
+          },
+          "#photo": {
+            "x": 759,
+            "y": 12,
+            "width": 33,
+            "height": 33
+          },
+          "#options2": {
+            "x": 799,
+            "y": 12,
+            "width": 33,
+            "height": 33
+          },
+          "#sound": {
+            "x": 759,
+            "y": 53,
+            "width": 33,
+            "height": 33
+          },
+          "#full": {
+            "x": 799,
+            "y": 53,
+            "width": 33,
+            "height": 33
+          },
+          "#time0": {
+            "x": 679,
+            "y": 342,
+            "width": 33,
+            "height": 33
+          },
+          "#time3": {
+            "x": 793,
+            "y": 342,
+            "width": 33,
+            "height": 33
+          },
+          "#stick": {
+            "x": 12,
+            "y": 249.72000122070312,
+            "width": 84.27999877929688,
+            "height": 84.27999877929688
+          },
+          "#switch": {
+            "x": 736,
+            "y": 238,
+            "width": 44,
+            "height": 44
+          },
+          "#wings": {
+            "x": 788,
+            "y": 238,
+            "width": 44,
+            "height": 44
+          },
+          "#up": {
+            "x": 736,
+            "y": 290,
+            "width": 44,
+            "height": 44
+          },
+          "#down": {
+            "x": 788,
+            "y": 290,
+            "width": 44,
+            "height": 44
+          }
+        },
+        "help": {
+          "#howPanel": {
+            "x": 12,
+            "y": 29,
+            "width": 318,
+            "height": 307
+          },
+          "#closeHow": {
+            "x": 283,
+            "y": 40,
+            "width": 36,
+            "height": 36
+          }
+        },
+        "journal": {
+          "#atlas": {
+            "x": 86.59375,
+            "y": 14.59375,
+            "width": 670.796875,
+            "height": 360.796875
+          },
+          "#closeAtlas": {
+            "x": 709.390625,
+            "y": 20.59375,
+            "width": 35,
+            "height": 35
+          },
+          "#sheet0": {
+            "x": 457.390625,
+            "y": 60.59375,
+            "width": 49.921875,
+            "height": 30
+          },
+          "#sheet1": {
+            "x": 576.4375,
+            "y": 60.59375,
+            "width": 49.921875,
+            "height": 30
+          },
+          "#sheet2": {
+            "x": 695.46875,
+            "y": 60.59375,
+            "width": 49.921875,
+            "height": 30
+          },
+          "#chapList": {
+            "x": 456.390625,
+            "y": 101.59375,
+            "width": 290,
+            "height": 37
+          }
+        },
+        "map": {
+          "#islandChart": {
+            "x": 87.59375,
+            "y": 15.59375,
+            "width": 358.796875,
+            "height": 358.796875
+          },
+          "#toObjective": {
+            "x": 456.390625,
+            "y": 188.640625,
+            "width": 290,
+            "height": 43
+          }
+        },
+        "arrival": {
+          "#action": {
+            "x": 367.59375,
+            "y": 235.8125,
+            "width": 108.8125,
+            "height": 45
+          },
+          "#stick": {
+            "x": 12,
+            "y": 249.72000122070312,
+            "width": 84.27999877929688,
+            "height": 84.27999877929688
+          },
+          "#switch": {
+            "x": 736,
+            "y": 238,
+            "width": 44,
+            "height": 44
+          },
+          "#wings": {
+            "x": 788,
+            "y": 238,
+            "width": 44,
+            "height": 44
+          },
+          "#up": {
+            "x": 736,
+            "y": 290,
+            "width": 44,
+            "height": 44
+          },
+          "#down": {
+            "x": 788,
+            "y": 290,
+            "width": 44,
+            "height": 44
+          }
+        },
+        "photography": {
+          "#back": {
+            "x": 232,
+            "y": 256.203125,
+            "width": 41,
+            "height": 41
+          },
+          "#shots": {
+            "x": 276,
+            "y": 260.203125,
+            "width": 100,
+            "height": 33
+          },
+          "#forward": {
+            "x": 379,
+            "y": 256.203125,
+            "width": 41,
+            "height": 41
+          },
+          "#freeze": {
+            "x": 439,
+            "y": 256.203125,
+            "width": 41,
+            "height": 41
+          },
+          "#snap": {
+            "x": 483,
+            "y": 256.203125,
+            "width": 41,
+            "height": 41
+          },
+          "#hide": {
+            "x": 527,
+            "y": 256.203125,
+            "width": 41,
+            "height": 41
+          },
+          "#exit": {
+            "x": 571,
+            "y": 256.203125,
+            "width": 41,
+            "height": 41
+          }
+        }
+      },
+      "errors": [],
+      "passed": true
+    },
+    "small": {
+      "screenshots": [
+        "title",
+        "world",
+        "help",
+        "journal",
+        "map",
+        "arrival",
+        "reward",
+        "photography"
+      ],
+      "boxes": {
+        "title": {
+          "#storyStart": {
+            "x": 55,
+            "y": 380.25921630859375,
+            "width": 210,
+            "height": 44
+          },
+          "#enter": {
+            "x": 27.875,
+            "y": 430.38446044921875,
+            "width": 81.625,
+            "height": 40
+          },
+          "#recap": {
+            "x": 133.875,
+            "y": 430.2103271484375,
+            "width": 81.625,
+            "height": 40
+          },
+          "#options": {
+            "x": 239.875,
+            "y": 430.04852294921875,
+            "width": 52.25,
+            "height": 40
+          }
+        },
+        "world": {
+          "#minimap": {
+            "x": 12,
+            "y": 12,
+            "width": 92,
+            "height": 92
+          },
+          "#taskCard": {
+            "x": 12,
+            "y": 115,
+            "width": 171,
+            "height": 100.09375
+          },
+          "#how": {
+            "x": 12,
+            "y": 522,
+            "width": 108,
+            "height": 34
+          },
+          "#collection": {
+            "x": 164,
+            "y": 12,
+            "width": 64,
+            "height": 33
+          },
+          "#photo": {
+            "x": 235,
+            "y": 12,
+            "width": 33,
+            "height": 33
+          },
+          "#options2": {
+            "x": 275,
+            "y": 12,
+            "width": 33,
+            "height": 33
+          },
+          "#sound": {
+            "x": 235,
+            "y": 53,
+            "width": 33,
+            "height": 33
+          },
+          "#full": {
+            "x": 275,
+            "y": 53,
+            "width": 33,
+            "height": 33
+          },
+          "#time0": {
+            "x": 164,
+            "y": 520,
+            "width": 33,
+            "height": 33
+          },
+          "#time3": {
+            "x": 269,
+            "y": 520,
+            "width": 33,
+            "height": 33
+          },
+          "#stick": {
+            "x": 12,
+            "y": 356,
+            "width": 98,
+            "height": 98
+          },
+          "#switch": {
+            "x": 212,
+            "y": 358,
+            "width": 44,
+            "height": 44
+          },
+          "#wings": {
+            "x": 264,
+            "y": 358,
+            "width": 44,
+            "height": 44
+          },
+          "#up": {
+            "x": 212,
+            "y": 410,
+            "width": 44,
+            "height": 44
+          },
+          "#down": {
+            "x": 264,
+            "y": 410,
+            "width": 44,
+            "height": 44
+          }
+        },
+        "help": {
+          "#howPanel": {
+            "x": 12,
+            "y": 173.625,
+            "width": 275.1875,
+            "height": 340.375
+          },
+          "#closeHow": {
+            "x": 240.1875,
+            "y": 184.625,
+            "width": 36,
+            "height": 36
+          }
+        },
+        "journal": {
+          "#atlas": {
+            "x": 10.203125,
+            "y": 18.875,
+            "width": 299.59375,
+            "height": 530.234375
+          },
+          "#closeAtlas": {
+            "x": 264.796875,
+            "y": 28.875,
+            "width": 35,
+            "height": 35
+          },
+          "#sheet0": {
+            "x": 28.203125,
+            "y": 315.234375,
+            "width": 58.25,
+            "height": 42
+          },
+          "#sheet1": {
+            "x": 130.875,
+            "y": 315.234375,
+            "width": 58.25,
+            "height": 42
+          },
+          "#sheet2": {
+            "x": 233.546875,
+            "y": 315.234375,
+            "width": 58.25,
+            "height": 42
+          },
+          "#chapList": {
+            "x": 28.203125,
+            "y": 368.234375,
+            "width": 263.59375,
+            "height": 37
+          }
+        },
+        "map": {
+          "#islandChart": {
+            "x": 12.3125,
+            "y": 19.875,
+            "width": 295.359375,
+            "height": 295.359375
+          },
+          "#toObjective": {
+            "x": 28.203125,
+            "y": 448.28125,
+            "width": 263.59375,
+            "height": 36
+          }
+        },
+        "arrival": {
+          "#action": {
+            "x": 105.59375,
+            "y": 301,
+            "width": 108.8125,
+            "height": 45
+          },
+          "#stick": {
+            "x": 12,
+            "y": 356,
+            "width": 98,
+            "height": 98
+          },
+          "#switch": {
+            "x": 212,
+            "y": 358,
+            "width": 44,
+            "height": 44
+          },
+          "#wings": {
+            "x": 264,
+            "y": 358,
+            "width": 44,
+            "height": 44
+          },
+          "#up": {
+            "x": 212,
+            "y": 410,
+            "width": 44,
+            "height": 44
+          },
+          "#down": {
+            "x": 264,
+            "y": 410,
+            "width": 44,
+            "height": 44
+          }
+        },
+        "photography": {
+          "#back": {
+            "x": 10.5,
+            "y": 442.484375,
+            "width": 32,
+            "height": 41
+          },
+          "#shots": {
+            "x": 42.5,
+            "y": 446.984375,
+            "width": 94,
+            "height": 32
+          },
+          "#forward": {
+            "x": 136.5,
+            "y": 442.484375,
+            "width": 32,
+            "height": 41
+          },
+          "#freeze": {
+            "x": 181.5,
+            "y": 442.484375,
+            "width": 32,
+            "height": 41
+          },
+          "#snap": {
+            "x": 213.5,
+            "y": 442.484375,
+            "width": 32,
+            "height": 41
+          },
+          "#hide": {
+            "x": 245.5,
+            "y": 442.484375,
+            "width": 32,
+            "height": 41
+          },
+          "#exit": {
+            "x": 277.5,
+            "y": 442.484375,
+            "width": 32,
+            "height": 41
+          }
+        }
+      },
+      "errors": [],
+      "passed": true
+    },
+    "desktop": {
+      "screenshots": [
+        "help",
+        "journal",
+        "untracked",
+        "off-island",
+        "landmarks",
+        "photography",
+        "collection",
+        "revisit",
+        "confirm",
+        "restarted"
+      ],
+      "boxes": {
+        "help": {
+          "#howPanel": {
+            "x": 29.4375,
+            "y": 327.375,
+            "width": 318,
+            "height": 321.1875
+          },
+          "#closeHow": {
+            "x": 300.4375,
+            "y": 338.375,
+            "width": 36,
+            "height": 36
+          }
+        }
+      },
+      "errors": [],
+      "passed": true,
+      "landings": [
+        {
+          "index": 2,
+          "x": 0,
+          "z": 79.99979000000002
+        },
+        {
+          "index": 0,
+          "x": 0,
+          "z": 177.99997000000002
+        },
+        {
+          "index": 1,
+          "x": 0,
+          "z": 148.99996000000002
+        },
+        {
+          "index": 3,
+          "x": 1.7002399999999915,
+          "z": 26.5
+        },
+        {
+          "index": 4,
+          "x": -10.000040000000004,
+          "z": 23.999990000000007
+        },
+        {
+          "index": 5,
+          "x": 0,
+          "z": -22.999879999999983
+        },
+        {
+          "index": 7,
+          "x": -114.99992999999999,
+          "z": 103.00019999999998
+        },
+        {
+          "index": 8,
+          "x": 122.99974999999998,
+          "z": 98.00018
+        },
+        {
+          "index": 6,
+          "x": 0,
+          "z": -70.99986
+        }
+      ]
+    }
+  }
+}

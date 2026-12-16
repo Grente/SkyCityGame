@@ -1,0 +1,52 @@
+#storyStart,#titleLinks{font-family:"Microsoft YaHei",sans-serif}
+#storyStart{font-size:clamp(15px,1.19em,21px);height:3.25em;width:15em;letter-spacing:.33em}
+#storyStart span{padding-left:.33em}
+#titleLinks{display:flex;align-items:center;font-size:clamp(13px,1em,18px);gap:.9em;padding:0}
+#titleLinks button{height:40px;gap:.55em;letter-spacing:.13em;text-shadow:0 1px 5px #0b3958}
+#titleLinks i{width:1px;height:1.05em;background:#fff7d57a}
+body:not([data-page=story]) #story,[data-page=story] :is(#tools,#time){display:none}
+#story{position:absolute;inset:0;background:linear-gradient(to bottom,#09284094,transparent 20%)}
+#storyExit,#chapters,body[data-page=story] #audio{position:absolute;top:clamp(12px,3.8vh,48px);height:44px;display:flex;align-items:center;filter:drop-shadow(0 1px 3px #043756a8)}
+#storyExit{left:3vw;gap:5px;letter-spacing:.09em;padding:0 8px}
+body[data-page=story] #audio{left:auto;right:3vw;bottom:auto;background:none;border:none;backdrop-filter:none;padding:0}
+#chapters{left:50%;transform:translateX(-50%);gap:6px}
+#chapters button{height:40px;width:40px;font:600 17px Cinzel,serif;position:relative}
+#chapters i{height:1px;width:clamp(18px,4vw,72px);background:#fff7d782}
+#chapters button[aria-current]{color:#ffe5ab}
+#chapters button[aria-current]:before{content:'';position:absolute;inset:4px;border:1px solid #ffe4a6;background:#163d5485;transform:rotate(45deg);z-index:-1}
+#caption{position:absolute;bottom:0;width:100%;text-align:center;padding:clamp(80px,18vh,240px) 6vw clamp(20px,5.6vh,90px);background:linear-gradient(transparent,#061e346b 25%,#071d31d4 64%,#06192ef5);text-shadow:0 2px 8px #001025bf}
+#chapterName{display:flex;align-items:center;justify-content:center;gap:1em;color:var(--gold);letter-spacing:.32em;font-size:clamp(12px,1.6vh,16px)}
+#chapterName:before,#chapterName:after{content:'';width:4.5em;height:1px;background:linear-gradient(90deg,transparent,#ffe3a4)}
+#chapterName:after{rotate:180deg}
+#storyTitle{margin:.23em 0 .26em;padding:0 0 0 .16em;border:0;font:600 clamp(25px,4.3vh,54px)/1.36 "STSong","SimSun",serif;letter-spacing:.16em;color:var(--cream)}
+#storyText{width:min(100%,37em);margin:0 auto;font-size:clamp(15px,2vh,22px);letter-spacing:.045em;line-height:1.78;text-wrap:balance;color:white}
+#storyNext{margin-top:clamp(14px,2.95vh,43px);height:clamp(44px,6.1vh,62px);gap:1em;padding:0 1.55em;min-width:13.2em;border:1px solid #ffebb2;color:#133947;background:linear-gradient(#fffbea,#ffe6ae);box-shadow:inset 0 0 0 3px #ffefca,inset 0 0 0 4px #b99259;clip-path:polygon(0 50%,6% 0,94% 0,100% 50%,94% 100%,6% 100%);font-size:clamp(15px,1.85vh,21px);font-weight:600;letter-spacing:.12em}
+#storyNext:hover{transform:scale(1.04)}
+#storyNext kbd{margin:0;border:1px solid #ae9669;border-radius:4px;line-height:1.38em;width:1.5em;letter-spacing:0;color:inherit}
+#storyNext svg{width:1.17em}
+@media(min-width:670px) and (min-height:480px){#storyText{white-space:pre-line;font-size:clamp(15px,min(2.12vh,2.38vw),22px)}}
+@media(max-width:680px){
+  #storyExit span,[data-page=story] #audio :is(#full,i){display:none}
+  #chapters{gap:2px}
+  #chapters button{font-size:15px}
+  #storyText{letter-spacing:.025em;line-height:1.65}
+  #caption{padding-inline:5.5vw}
+  #storyNext{min-width:12em}
+}
+@media(pointer:coarse){#storyNext kbd{display:none}}
+@media(max-height:630px){
+  #caption{padding:75px 4.5vw 3vh}
+  #storyText{font-size:14px;line-height:1.55}
+  #storyTitle{font-size:23px;margin:.19em 0}
+  #storyNext{height:41px;font-size:14px;margin-top:12px}
+  #storyStart{font-size:14px;height:44px;margin-top:18px}
+}
+@media(max-height:465px){
+  #caption{padding:44px 4vw 3vh}
+  #chapterName,#title .seal{display:none}
+  #storyTitle{font-size:20px}
+  #storyText{font-size:13px;width:min(100%,47em)}
+  #storyNext{height:35px;margin-top:8px}
+  #storyExit,#chapters,body[data-page=story] #audio{top:1vh}
+}
+@media(prefers-reduced-motion:reduce){#story *{animation:none!important;transition:none!important}}
