@@ -23,7 +23,7 @@ def run(browser,width,height,touch):
     # Simulate a saved game in a new, disposable profile only.
     page.add_init_script("""if (!localStorage.getItem('sky.journey.v1')) {
       localStorage.setItem('sky.journey.v1', JSON.stringify({index:12,wind:0}))
-      for(const key of ['pinwheel','owl','carp','balloon','orrery'])
+      for(const key of ['pinwheel','owl','carp','balloon','orrery','bugle','mine','camera','stew','wind'])
         localStorage.setItem('sky.secret.'+key,'1')
       localStorage.setItem('sky.musicVolume','24')
       localStorage.setItem('sky.quality','1')
@@ -37,7 +37,7 @@ def run(browser,width,height,touch):
     page.goto(args.url,wait_until='networkidle',timeout=60000)
     click('#storyStart')
     page.locator('#taskCard[data-step="12"]').wait_for()
-    assert page.inner_text('#secretCount')=='5/5'
+    assert page.inner_text('#secretCount')=='10/10'
     click('#action')
     page.locator('#time3[aria-pressed=true]').wait_for()
     page.wait_for_function("document.querySelector('#finaleText').style.opacity==='1'")
@@ -65,18 +65,18 @@ def run(browser,width,height,touch):
     else:
         page.keyboard.press('Escape')
     page.locator('#restartDialog').wait_for(state='hidden')
-    assert page.is_visible('#panel') and page.inner_text('#secretCount')=='5/5'
+    assert page.is_visible('#panel') and page.inner_text('#secretCount')=='10/10'
     assert page.evaluate("JSON.parse(localStorage.getItem('sky.journey.v1')).index") == 13
     click('#restart')
     click('#confirmReset')
     page.locator('#taskCard[data-step="0"][data-tracked=true]').wait_for()
     assert page.get_attribute('#time1','aria-pressed')=='true'
-    assert page.inner_text('#secretCount')=='0/5'
+    assert page.inner_text('#secretCount')=='0/10'
     shot('reset')
     page.reload(wait_until='networkidle',timeout=60000)
     click('#storyStart')
     page.locator('#taskCard[data-step="0"][data-wind="0"]').wait_for()
-    assert page.inner_text('#secretCount')=='0/5'
+    assert page.inner_text('#secretCount')=='0/10'
     assert page.evaluate("Object.keys(localStorage).filter(key=>key.startsWith('sky.secret.')).length") == 0
     assert page.locator('#musicVolume').input_value()=='24'
     assert page.get_attribute('#level1','aria-pressed')=='true'

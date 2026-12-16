@@ -130,6 +130,7 @@ export function layout(){
         <img id="chartImage" alt="天空之城全图，北方朝上" draggable="false">
         <svg id="course" viewBox="0 0 530 530" aria-hidden="true"><path id="fullRoute"/></svg>
         <div id="landmarks"></div><div id="pins"></div>
+        <button id="searchZone" hidden aria-label="传送到彩蛋搜索区域"></button>
         <i id="onMap" class="you"></i><b class="magnetic">N</b>
         <span id="mapFeedback" role="status">点击岛面或地标传送</span>
       </div>

@@ -105,6 +105,15 @@ for(const first of [true,false]){
     const {id,landing}=journey.target
     assert.equal(visit(landing.x,landing.z,landing.look.x,landing.look.z),0,id)
     assert.equal(journey.ready(w),id!=='storm',id)
+    if(id==='ship'){
+      const run=new Set(['KeyW','ShiftLeft'])
+      for(let i=0;i<130;i++){
+        hero.update(1/30,run)
+        w.player.copy(p)
+        assert(journey.ready(w),'Lost boarding prompt on the gangway')
+      }
+      assert(p.z>212&&p.z<213.22&&!hero.flying,'Missed end stop on the boarding ramp')
+    }
     journey.complete()
   }
   assert.equal(visit(0,76),0)

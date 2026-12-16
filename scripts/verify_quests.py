@@ -1,4 +1,4 @@
-"""Play the island quest, use both map controls and collect all five secrets."""
+"""Play the island quest, board the airship and collect all ten secrets."""
 import argparse
 import json
 from pathlib import Path
@@ -26,7 +26,21 @@ SECRETS = [
     ('balloon', -166, 32, '放飞热气球'),
     ('orrery', 119, -27, '转动星盘'),
     ('owl', 0, -170, '轻唤猫头鹰'),
+    ('bugle', -15, 177, '吹响晨号'),
+    ('mine', -20, -66, '熄灭矿灯'),
+    ('camera', -87, 152, '架好老相机'),
+    ('stew', 26, 171, '打开炖锅'),
+    ('wind', 88, 71, '校准风向仪'),
 ]
+
+# Button indices in the order a player must press them.
+SOLUTIONS = {
+    'bugle': [0, 2, 1, 2],
+    'mine': [0, 2],
+    'camera': [0, 0, 0, 1],
+    'stew': [1, 0, 2],
+    'wind': [0, 0],
+}
 
 
 def run(browser, args):
@@ -134,6 +148,32 @@ def run(browser, args):
         else:
             click('#action')
 
+    def board():
+        objective()
+        atlas()
+        x, z = page.locator('#onMap').evaluate(
+            'el => [el.style.left,el.style.top].map(v => (parseFloat(v)-50)*5.3)')
+        assert abs(x) < 1 and abs(z - 185.6) < 1, (x, z)
+        report['dock'] = dict(x=x, z=z)
+        click('#closeAtlas')
+        closed()
+        boarding = page.locator('#action').filter(has_text='登上朵拉的飞艇')
+        boarding.wait_for()
+        shot('chapter-2')
+        page.keyboard.down('w')
+        try:
+            # Walk past the meeting point toward the boarding ramp. The
+            # minimap pans with the player, even when rendering is slow.
+            page.wait_for_function("""() => {
+              const offset = document.querySelector('#tile').style.transform.split(',')[1]
+              return (-parseFloat(offset)-50)*5.3 >= 201
+            }""")
+        finally:
+            page.keyboard.up('w')
+        shot('ship-gangway')
+        boarding.wait_for()
+        action(use_key=True)
+
     def rings():
         for gate in range(3):
             step(5, gate)
@@ -156,10 +196,38 @@ def run(browser, args):
                 shot('resume')
 
     def expect_count(count):
-        page.wait_for_function(r"""count => {
+        page.wait_for_function(r"""expected => {
           const text = document.querySelector('#secretCount')?.textContent || ''
-          return text.replace(/\s/g,'').includes(count + '/5')
-        }""", arg=count)
+          return text.replace(/\s/g,'') === expected
+        }""", arg=f'{count}/{len(SECRETS)}')
+
+    def solve(name, n):
+        dialog = page.locator(f'#puzzle[open][data-kind="{name}"]')
+        dialog.wait_for()
+        shot('puzzle-' + name)
+        if name == 'bugle':
+            click('#puzzleButtons [data-choice="1"]')
+            page.locator('#puzzleTip.retry').wait_for()
+            page.keyboard.press('Escape')
+            closed()
+            expect_count(n - 1)
+            action(use_key=True)
+            dialog.wait_for()
+        for i, choice in enumerate(SOLUTIONS[name]):
+            expect_count(n - 1)
+            if name == 'wind':
+                page.locator('#puzzleTrack.ready').wait_for()
+                page.keyboard.press('e')
+            else:
+                click(f'#puzzleButtons [data-choice="{choice}"]')
+            if name == 'camera' and i == 2:
+                page.locator('#viewFinder.sharp').wait_for()
+                shot('camera-sharp')
+        page.locator('#finishPuzzle').wait_for()
+        expect_count(n)
+        shot('secret-' + name)
+        click('#finishPuzzle')
+        closed()
 
     def secrets():
         # Visit the actual chart through its rendered CSS bounds, not the backing
@@ -176,11 +244,16 @@ def run(browser, args):
             step(13)
             page.locator('#action').filter(has_text=label).wait_for()
             action(use_key=n % 2 == 1)
-            shot('secret-' + name)
+            if name in SOLUTIONS:
+                solve(name, n)
+            else:
+                shot('secret-' + name)
             atlas()
             expect_count(n)
             report['secrets'].append(name)
         click('#sheet2')
+        assert page.locator('#pageNotes [data-egg]').count() == len(SECRETS)
+        assert page.locator('#pins [data-egg]').count() == len(SECRETS)
         shot('atlas-collected')
         page.keyboard.press('Escape')
         closed()
@@ -198,10 +271,12 @@ def run(browser, args):
         shot('atlas-keyboard')
         page.keyboard.press('Escape')
         closed()
-        chapter_starts = {0: 1, 3: 2, 6: 3, 9: 4}
+        chapter_starts = {0: 1, 6: 3, 9: 4}
         for index in range(13):
             step(index)
-            if index == 5:
+            if index == 3:
+                board()
+            elif index == 5:
                 rings()
             else:
                 objective()
@@ -233,7 +308,7 @@ def run(browser, args):
             step(1)
         assert not report['errors'], report['errors']
         report['passed'] = True
-        print('Passed 13 tasks, 3 wind gates, reload, 5 secrets, desktop, touch and narrow HUD.')
+        print('Passed 13 tasks, boarding, 3 wind gates, reload, 10 secrets, desktop, touch and narrow HUD.')
     except Exception as exc:
         report['failure'] = str(exc)
         if page and not page.is_closed():

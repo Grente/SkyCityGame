@@ -14,11 +14,13 @@
 |湖面、水花、溪流和瀑布|src/world/Water.ts 的 GLSL、反射渲染目标、弯曲水幕及粒子|更精细的折射与水下植被|
 |风、林叶、水流、鸟、脚步、钟声和机械低鸣|src/audio/Ambience.ts，噪声滤波、振荡器和包络|有授权的实地录音|
 |背景音乐|《伴随着你》（久石让作曲）的钢琴与弦乐编配，用 scripts/render_theme.py 合成，存为 public/music/sky-theme.mp3|可替换为有授权的录音|
-|开场旁白与任务字幕|src/audio/narration.json 保存开场和 13 个任务的文字。仅开场使用 Microsoft Huihui Desktop 合成语音，存为 public/music/opening.mp3|开场可替换为人声录制|
+|开场和任务字幕|src/audio/narration.json 保存开场和 13 个任务的文字。游戏全程无语音|字幕文案与停留时间|
+|飞艇和栈桥|src/story/Voyage.ts、src/quest/Props.ts、src/buildings/AirshipPier.ts 生成飞艇、木栈桥和登船跳板|泊位和升空路线|
+|彩蛋收藏|src/world/Secrets.ts、Keepsakes.ts 和 Relics.ts 生成十件收藏及动画，老相机的取景画面来自游戏实时渲染|小物件、谱子与谜题|
 |页面图标及徽记|src/ui/Interface.ts 及 public/mark.svg，手写 SVG|无|
 |英文字体|@fontsource/cinzel 5.2.6，拉丁字重 500、600，[SIL OFL 1.1](../../public/licenses/Cinzel.txt)|中文采用本机字体|
 |渲染引擎与附加组件|three 0.180.0，含 Reflector、EffectComposer、BufferGeometryUtils 等，[MIT](../../public/licenses/Three.txt)|无|
 
 [本地参考图及官网资料](REFERENCE_INDEX.md)仅用于研究。没有把用户的参考图、电影原声录音、角色模型或游戏资源打包进 dist。当前没有外部 glTF 资产，因此未加载 GLTFLoader。
 
-普通构建使用现有音频文件，单页离线版仅内嵌主题曲和开场旁白两段音频。重新合成配乐需 Python、NumPy、SciPy 及带 libmp3lame 的 FFmpeg。修改开场旁白文案后，用安装了对应语音和 FFmpeg 的 Windows PowerShell 执行 `scripts/render_voice.ps1`。
+单页离线版只内嵌一段配乐。重新合成配乐需 Python、NumPy、SciPy 及带 libmp3lame 的 FFmpeg。

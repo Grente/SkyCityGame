@@ -14,7 +14,7 @@ import {grading} from './core/FilmGrade'
 import {el,icon,layout,times} from './ui/Interface'
 import {buildStory} from './story/Story'
 import {buildSecrets} from './world/Secrets'
-import {Journey,chapterLabel,type Destination} from './quest/Journey'
+import {Journey,chapterLabel,pier,type Destination} from './quest/Journey'
 import {buildTrail} from './quest/Trail'
 import {buildProps} from './quest/Props'
 import {buildAtlas} from './ui/Atlas'
@@ -147,7 +147,8 @@ function boot(){
   function syncMission(){
     focus=undefined
     el('action').textContent=''
-    props.show(journey.target)
+    // In free exploration the ship is back in port, even on a completed save.
+    props.show(journey.target,page==='world'&&(!journey.target||journey.chapter===0))
     atlas.refresh()
   }
   function travel(d:Destination,task=false){
@@ -160,10 +161,10 @@ function boot(){
     if(!hero.teleport(d.x,d.z,d.look?.x,d.look?.z))return false
     keys.clear()
     jumpQueued=false
+    if(d===pier||(task&&journey.current?.id==='ship'))hero.look(0,-78)
     if(task){
       const id=journey.current?.id
       if(id&&['photo','ore','glider','grave','rescue','farewell'].includes(id))hero.look(0,65)
-      if(id==='ship')hero.look(30,-78)
       if(!journey.tracking){journey.tracking=true;syncMission()}
     }
     hero.update(0,keys)
@@ -298,11 +299,11 @@ function boot(){
     jumpQueued=false
     guide(false)
     el('memory').replaceChildren()
+    page=next
     if(next==='title'){
       journey.tracking=false
       syncMission()
     }
-    page=next
     document.body.dataset.page=page
     document.body.classList.toggle('flying',page==='world'&&hero.flying)
     show(true)
@@ -542,7 +543,15 @@ function boot(){
     },opts)
     el(id).addEventListener('lostpointercapture',()=>keys.delete(key),opts)
   }
+  const facing=new T.Vector3()
   function explore(dt:number){
+    // Widen the view towards the mooring without turning the walker away
+    // from the centre of the ramp. A straight walk reaches the gangway.
+    const pos=hero.position
+    const dockView=smooth(30,7,Math.hypot(pos.x,pos.z-pier.z,pos.y-4))*smooth(.18,.84,camera.getWorldDirection(facing).z)
+    const wide=T.MathUtils.clamp(T.MathUtils.radToDeg(2*Math.atan(1.32/camera.aspect)),60,120)
+    const fov=60+(wide-60)*dockView
+    if(camera.fov!==fov){camera.fov=fov;camera.updateProjectionMatrix()}
     // A short key tap may start and finish between two rendered frames.
     hero.update(dt,jumpQueued&&!keys.has('Space') ? new Set([...keys,'Space']) : keys)
     jumpQueued=false

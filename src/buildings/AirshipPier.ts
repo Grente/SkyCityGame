@@ -100,6 +100,11 @@ export function airshipPier(w:World){
     }
     b.block(brass,s*.85,deck-.016,205.815,1.12,.053,.281,0,0,w)
   }
+  // A stop across the last two stanchions keeps a running approach on the
+  // boarding ramp, including after the gondola has left the dock.
+  const railZ=213.22,railY=height(railZ)+.96
+  b.block(copper,0,railY,railZ,2.62,.125,.116,0,0,w)
+  for(const x of [-1.05,0,1.05])b.block(brass,x,railY-.018,railZ,.19,.161,.153,0,0,w)
   // The launch mark is flush with the planks at the mission's interaction point.
   const polar=(r:number,i:number,y:number):Point=>[r*Math.sin(i),deck+y,193+r*Math.cos(i)]
   for(let k=0;k<48;k++){

@@ -46,6 +46,11 @@ function play(round,frame=()=>{},pending=()=>{}){
 for(const item of list){
   const {x,z,id,title}=item,key='sky.secret.'+id
   assert.equal(item.found,false)
+  // The optional clue puts the player just outside the interaction radius.
+  assert(hero.teleport(x,z+8,x,z),id)
+  assert.equal(hero.position.z,z+8,id)
+  for(let i=0;i<28;i++)hero.update(1/30,new Set(['KeyW']))
+  assert(Math.hypot(hero.position.x-x,hero.position.z-z)<4.8,id+' clue path')
   assert(hero.teleport(x,z+3.5,x,z),id)
   const p=hero.position
   assert.equal(p.x,x,id)

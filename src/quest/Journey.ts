@@ -18,16 +18,18 @@ export const chapterLabel=(i:number)=>'第'+'一二三四'[i]+'章'
 export function place(name:string,x:number,z:number,lx=x,lz=z-6):Destination{
   return {name,x,z,look:{x:lx,z:lz}}
 }
+export const pier=place('南岸栈桥',0,185.6,0,193)
 export const landmarks=[
   place('南庭花园',0,178),place('日轮石门',0,149),place('湖心长桥',0,80),
   place('园丁庭院',1.7,26.5,9,23),place('白石喷泉',-10,24,-15,20),
   place('穹顶大厅',0,-23),place('生命之树',0,-71,0,-90),
-  place('西庭水院',-115,103,-100,119),place('东庭水院',123,98,108,83)
+  place('西庭水院',-115,103,-100,119),place('东庭水院',123,98,108,83),pier
 ]
 
 function goal(id:EventId,title:string,guide:string,x:number,z:number,radius:number,dx=0,dz=3):Goal{
   return {id,title,guide,result:narration[id].text,x,z,radius,landing:place(title,x+dx,z+dz,x,z)}
 }
+export const boarding=goal('ship','登上朵拉的飞艇','回到石路，向南走到岛边的木栈桥',0,193,7.8,0,pier.z-193)
 
 // Each place holds one memory. Walking through the wind gates is the only
 // automatic step. The rest require an explicit action within reach.
@@ -38,7 +40,7 @@ export const routes=[
     goal('ore','点亮矿石','回到石路，去石门东边找矿石',16,151,4.7,-3,2.3)
   ],
   [
-    goal('ship','登上朵拉的飞艇','回到石路，向南走到岛边的木栈桥',0,193,7.8,0,-7.4),
+    boarding,
     goal('signal','循光营救希达','向北穿过石门，触碰长桥左侧的蓝色光柱',-2.5,110,4.8,1.6,3.3),
     goal('storm','穿过龙之巢','沿桥向北走穿三道风环，也可以飞过',0,96,3.2)
   ],

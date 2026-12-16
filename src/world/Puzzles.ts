@@ -31,7 +31,8 @@ export class Puzzle{
     if(this.id==='camera')return Math.min(3,this.focus)
     return Math.min(3,this.stage+1)
   }
-  get wind(){return .5-.48*Math.cos(this.elapsed*1.82)}
+  // Leave a little over half a second to tap after entering the green band.
+  get wind(){return .5-.48*Math.cos(this.elapsed*1.05)}
   get target(){return this.stage===0?.72:.29}
   get aligned(){return Math.abs(this.wind-this.target)<.145}
   get choices(){

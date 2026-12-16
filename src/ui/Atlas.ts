@@ -1,7 +1,7 @@
 import * as T from 'three'
 import type {World} from '../world/World'
 import type {buildSecrets} from '../world/Secrets'
-import {Journey,chapterLabel,chapters,landmarks,nextTurn,place,routes,steps,type Destination,type Place} from '../quest/Journey'
+import {Journey,chapterLabel,chapters,landmarks,nextTurn,pier,place,routes,steps,type Destination,type Place} from '../quest/Journey'
 import {el,icon} from './Interface'
 import {drawIslandMap} from './Cartography'
 import './atlas.css'
@@ -27,6 +27,7 @@ export function buildAtlas(w:World,journey:Journey,secrets:ReturnType<typeof bui
   const opts={signal},book=el<HTMLDialogElement>('atlas'),map=el('islandChart')
   const thumb=el<HTMLImageElement>('tile'),marker=el('miniGoal'),self=el('miniSelf')
   const notes=el('pageNotes'),card=el('taskCard'),beacon=el('beacon')
+  const zone=el('searchZone'),feedback=el('mapFeedback')
   const projected=new T.Vector3(),heading=new T.Vector3()
   const touch=matchMedia('(pointer:coarse)')
   const small=document.getElementById('smallRoute')!,full=document.getElementById('fullRoute')!
@@ -67,7 +68,12 @@ export function buildAtlas(w:World,journey:Journey,secrets:ReturnType<typeof bui
     ship.style.transform=self.style.transform
     full.setAttribute('d',g&&turn?'M'+coordinates(p)+' L'+coordinates(turn)+' L'+coordinates(g):'')
     el('landmarks').innerHTML=landmarks.map((d,i)=>`<button data-land="${i}" class="mapPin pin${i}" aria-label="传送到${d.name}"><span>${d.name}</span></button>`).join('')
-    landmarks.forEach((d,i)=>position(el('landmarks').children[i] as HTMLElement,d))
+    landmarks.forEach((d,i)=>{
+      const pin=el('landmarks').children[i] as HTMLElement
+      // Mark the end of the pier, but land at its entrance facing the ship.
+      position(pin,d===pier?{x:0,z:205}:d)
+      pin.hidden=d===pier&&g?.id==='ship'
+    })
     const pins=el('pins')
     pins.innerHTML=secrets.list.map((item,i)=>item.found?
       `<button data-egg="${i}" class="eggPin" aria-label="前往${item.title}" title="${item.title}">${icon('star')}</button>`:'').join('')+
@@ -76,10 +82,11 @@ export function buildAtlas(w:World,journey:Journey,secrets:ReturnType<typeof bui
       const i=item.dataset.egg
       position(item,i!==undefined?secrets.list[+i]:g!)
     }
-    el('mapFeedback').textContent='点击岛面或地标传送'
   }
   function paintPage(){
     const j=journey,g=j.current
+    zone.hidden=true
+    feedback.textContent='点击岛面或地标传送'
     for(let k=0;k<3;k++)el('sheet'+k).setAttribute('aria-pressed',String(tab===k))
     notes.scrollTop=0
     const cta=g?`<button class="primary" id="toObjective" data-target>${icon('flag')}传送到任务附近</button>`:''
@@ -105,7 +112,7 @@ export function buildAtlas(w:World,journey:Journey,secrets:ReturnType<typeof bui
       notes.innerHTML=`<h3>隐秘的收藏　${total()} / ${secrets.list.length}</h3><p>循着星光靠近，按 E 或点击互动。第六件起，完成挑战才能点亮收藏。</p><ol>`+
         secrets.list.map((item,i)=>`<li class="${item.found?'past':'future'}"><i>${item.found?icon('star'):fmt(i+1)}</i>
           <div><b>${item.found?item.title:'未发现'}</b><p>${item.found&&item.puzzle?item.message:item.hint}</p></div>
-          ${item.found?`<button data-egg="${i}">重访</button>`:''}</li>`).join('')+'</ol>'
+          ${item.found?`<button data-egg="${i}">重访</button>`:`<button data-clue="${i}">看范围</button>`}</li>`).join('')+'</ol>'
     }
   }
   function open(index=0){
@@ -133,10 +140,26 @@ export function buildAtlas(w:World,journey:Journey,secrets:ReturnType<typeof bui
     if(e.target===book){book.close();return}
     const b=(e.target as HTMLElement).closest('button')
     if(!b)return
-    const {view,land,egg}=b.dataset
+    const {view,land,egg,clue}=b.dataset
     if(b.id==='closeAtlas'){book.close();return}
     if(b.id.startsWith('sheet')){tab=+b.id.slice(-1);viewChapter=journey.chapter;paintPage();return}
     if(land!==undefined){travel(landmarks[+land]);return}
+    if(clue!==undefined){
+      const item=secrets.list[+clue]
+      if(!zone.hidden&&zone.dataset.clue===clue){
+        travel(place('彩蛋附近',item.x,item.z+8,item.x,item.z))
+        return
+      }
+      const last=notes.querySelector('button[aria-pressed=true]')
+      if(last){last.removeAttribute('aria-pressed');last.textContent='看范围'}
+      b.setAttribute('aria-pressed','true')
+      b.textContent='去附近'
+      position(zone,{x:item.x,z:item.z+5})
+      zone.dataset.clue=clue
+      zone.hidden=false
+      feedback.textContent='点金圈传送到附近，寻找星光'
+      return
+    }
     if(egg!==undefined){
       const item=secrets.list[+egg]
       if(item.found)travel(place(item.title,item.x,item.z+3.5))

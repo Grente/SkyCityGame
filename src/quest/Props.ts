@@ -5,7 +5,7 @@ import {buildAirship} from '../story/Voyage'
 import {buildSailplane} from '../story/Ascent'
 import {Batch,type P} from '../story/Scenery'
 import {sin,cos,PI,random,smooth,type World} from '../world/World'
-import {winds,type Goal} from './Journey'
+import {boarding,winds,type Goal} from './Journey'
 
 const tau=PI*2,gold=0xf6bd61,bronze=0x955c30,teal=0x175862,ivory=0xffedc4
 type Motion=(t:number,f:number,active:boolean)=>void
@@ -370,7 +370,7 @@ export function buildProps(w:World,renderer:T.WebGLRenderer){
       const distance=aircraft?aircraft.distanceToPoint(anchor.worldToLocal(at.copy(c)))*anchor.scale.x:
         g.id==='storm'?Math.abs(c.z-at.z):Math.hypot(c.x-at.x,c.z-at.z,Math.max(0,c.y-at.y-h,at.y-c.y))
       const edge=aircraft||g.id==='storm' ? .32 : clearance
-      const fade=smooth(edge,edge+.52,distance)*smooth(1,.69,f)*(current||f>0?1:.56)
+      const fade=smooth(edge,edge+.52,distance)*smooth(1,.69,f)*(g.id==='storm'&&!current&&f===0?.56:1)
       root.visible=fade>.003
       for(const apply of fades)apply(fade,f)
     }}
@@ -390,7 +390,7 @@ export function buildProps(w:World,renderer:T.WebGLRenderer){
   }
 
   let clock=0
-  function show(g:Goal|undefined){
+  function show(g:Goal|undefined,docked=false){
     if(disposed)return
     for(const a of playing){
       // The final launch overlaps the first transition to a completed route.
@@ -398,6 +398,12 @@ export function buildProps(w:World,renderer:T.WebGLRenderer){
     }
     departing=undefined
     active=undefined
+    if(docked){
+      const a=get(boarding,boarding.z)
+      a.closing=-1
+      playing.add(a)
+      a.update(clock,0,true)
+    }
     if(!g||['keeper','heart','roots'].includes(g.id))return
     active=get(g,g.z)
     for(const z of g.id==='storm'?winds.filter(z=>z<=g.z):[g.z]){

@@ -21,7 +21,7 @@ def parse_args():
 
 
 LANDINGS = [(0, 178), (0, 149), (0, 80), (1.7, 26.5), (-10, 24), (0, -23), (0, -71),
-            (-115, 103), (123, 98)]
+            (-115, 103), (123, 98), (0, 185.6)]
 
 
 class Atlas:
@@ -129,6 +129,18 @@ class Atlas:
         self.inspect('photography', '#back #shots #forward #freeze #snap #hide #exit')
         self.press('#exit')
         self.world(1)
+        self.press('#collection')
+        self.sheet(2)
+        self.press('#pageNotes [data-clue="5"]')
+        self.p.locator('#searchZone').wait_for()
+        self.shot('clue')
+        self.press('#searchZone')
+        self.world(1)
+        self.press('#minimap')
+        x, z = self.location()
+        assert hypot(x + 15, z - 185) < 1
+        self.press('#closeAtlas')
+        assert self.p.inner_text('#secretCount') == '0/10'
 
     def chart_click(self, x, z):
         chart = self.p.locator('#islandChart')
@@ -177,7 +189,7 @@ class Atlas:
         assert self.location() == before
         assert self.p.locator('#quickPlaces button').count() == len(LANDINGS)
         self.result['landings'] = []
-        for i in [2, 0, 1, 3, 4, 5, 7, 8, 6]:
+        for i in [2, 0, 1, 3, 4, 5, 7, 8, 9, 6]:
             self.press(f'#quickPlaces [data-land="{i}"]')
             self.world()
             self.p.locator('#notice').filter(has_text='已抵达').wait_for()
@@ -212,12 +224,13 @@ class Atlas:
         self.world()
         self.p.locator('#action').filter(has_text='轻敲水钵').wait_for()
         self.press('#action')
-        self.p.locator('#secretCount').filter(has_text='1/5').wait_for()
+        self.p.locator('#secretCount').filter(has_text='1/10').wait_for()
         self.press('#minimap')
         self.press('#quickPlaces [data-land="0"]')
         self.world()
         self.press('#collection')
         self.sheet(2)
+        assert self.p.locator('#pageNotes li').count() == 10
         assert self.p.locator('#pageNotes [data-egg]').count() == 1
         self.shot('collection')
         self.press('#pageNotes [data-egg="1"]')
@@ -225,7 +238,7 @@ class Atlas:
         self.p.locator('#action').filter(has_text='轻敲水钵').wait_for()
         self.press('#action')
         self.shot('revisit')
-        assert self.p.inner_text('#secretCount') == '1/5'
+        assert self.p.inner_text('#secretCount') == '1/10'
 
     def restart(self):
         # Isolated save fixture for the last task. The entire route is exercised by
@@ -249,7 +262,7 @@ class Atlas:
         self.press('#cancelReset')
         self.press('#closeAtlas')
         self.world(13)
-        assert self.p.inner_text('#secretCount') == '1/5'
+        assert self.p.inner_text('#secretCount') == '1/10'
         self.press('#taskCard')
         self.press('#resetRun')
         self.press('#confirmReset')
@@ -259,7 +272,7 @@ class Atlas:
         self.press('#storyStart')
         self.world(0)
         self.shot('restarted')
-        assert self.p.inner_text('#secretCount') == '0/5'
+        assert self.p.inner_text('#secretCount') == '0/10'
         assert self.p.evaluate("localStorage.getItem('sky.secret.carp')") is None
 
     def desktop(self):
@@ -307,7 +320,7 @@ def run(browser, args):
     failed = [name for name, test in tests.items() if not test['passed']]
     if failed:
         raise AssertionError('Failed checks: ' + ', '.join(failed))
-    print('Passed atlas, help, tracking, 9 landings, photography, collection, restart and touch.')
+    print(f'Passed atlas, help, tracking, {len(LANDINGS)} landings, photography, collection, restart and touch.')
 
 
 if __name__ == '__main__':
