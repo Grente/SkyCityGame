@@ -58,7 +58,9 @@ function follow(mode,run,fps){
   const p=w.player,prior=p.clone(),dt=1/fps
   const reached=[]
   let still=0
-  for(let frame=1;frame<=120*fps;frame++){
+  // Include the optional full walk back from the tree to the south pier.
+  const limit=165*fps
+  for(let frame=1;frame<=limit;frame++){
     const g=journey.target,turn=nextTurn(p,g)
     steer(mode,run,turn.x-p.x,turn.z-p.z)
     hero.update(dt,keys)
@@ -82,7 +84,7 @@ function follow(mode,run,fps){
     }
     if(prior.distanceToSquared(p)>.01){prior.copy(p);still=0}
     else still++
-    if(still>fps||frame===120*fps){
+    if(still>fps||frame===limit){
       throw new Error(`${g.id} near (${p.x.toFixed(2)}, ${p.z.toFixed(2)}), heading to (${turn.x}, ${turn.z})`)
     }
   }

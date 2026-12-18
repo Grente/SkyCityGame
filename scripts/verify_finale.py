@@ -22,7 +22,7 @@ def run(browser,width,height,touch):
     page.on('console',lambda msg:errors.append(msg.text) if msg.type=='error' else None)
     # Simulate a saved game in a new, disposable profile only.
     page.add_init_script("""if (!localStorage.getItem('sky.journey.v1')) {
-      localStorage.setItem('sky.journey.v1', JSON.stringify({index:12,wind:0}))
+      localStorage.setItem('sky.journey.v1', JSON.stringify({index:11,wind:0}))
       for(const key of ['pinwheel','owl','carp','balloon','orrery','bugle','mine','camera','stew','wind'])
         localStorage.setItem('sky.secret.'+key,'1')
       localStorage.setItem('sky.musicVolume','24')
@@ -36,10 +36,28 @@ def run(browser,width,height,touch):
 
     page.goto(args.url,wait_until='networkidle',timeout=60000)
     click('#storyStart')
+    page.locator('#taskCard[data-step="11"]').wait_for()
+    click('#action')
     page.locator('#taskCard[data-step="12"]').wait_for()
+    page.locator('#action').filter(has_text='乘风前往南岸栈桥').wait_for()
+    if touch:
+        click('#action')
+    else:
+        page.keyboard.press('e')
+    page.locator('#action').filter(has_text='让滑翔机起飞').wait_for()
+    page.wait_for_timeout(800)
+    caption=page.locator('#memory').bounding_box()
+    assert abs(caption['x']+caption['width']/2-width/2)<1
+    assert caption['y']+caption['height']/2<height/2
+    assert caption['y']+caption['height']<page.locator('#action').bounding_box()['y']
+    shot('glider')
     assert page.inner_text('#secretCount')=='10/10'
     click('#action')
-    page.locator('#time3[aria-pressed=true]').wait_for()
+    page.locator('#time3[aria-pressed=true]').wait_for(state='attached')
+    page.locator('#interface.launching').wait_for()
+    shot('launch')
+    page.wait_for_timeout(1850)
+    shot('climb')
     page.wait_for_function("document.querySelector('#finaleText').style.opacity==='1'")
     shot('aurora')
     if touch:

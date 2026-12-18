@@ -286,6 +286,11 @@ def run(browser, args):
                 else:
                     shot({7: 'gardener', 10: 'crystal'}.get(index, beats[index]))
                 action(use_key=index % 2 == 0)
+            if index == 12:
+                # The HUD recedes during the tracking shot, while the caption stays.
+                page.locator('#interface.launching #taskCard[data-step="13"]').wait_for(state='attached')
+                shot('departure')
+                click('#leaveFinale')
             step(index + 1)
             assert page.inner_text('#memory span') == captions[beats[index]]['text'], beats[index]
             report['steps'].append(index + 1)

@@ -126,6 +126,10 @@ body:not([data-page=title]) #time i{width:8px}
   #notice{top:22vh}
 }
 @media(max-width:1070px){#film{bottom:14vh}}
+@media(max-aspect-ratio:1079/1000),(max-width:430px){
+  #audio{gap:5px}
+  #sound{font-size:0;gap:0}
+}
 @media(max-aspect-ratio:1079/1000){
   #title{left:50%;top:67%;font-size:min(2.26vw,1.23vh)}
   .seal{width:12.5em}
@@ -133,8 +137,6 @@ body:not([data-page=title]) #time i{width:8px}
   #storyStart{margin-top:3.5vh}
   #titleLinks{margin-top:.5em}
   #time,#audio{bottom:3vh}
-  #audio{gap:5px}
-  #sound{font-size:0;gap:0}
   body:not([data-page=title]) #audio{padding-left:5px}
   #film{bottom:14vh;padding:4px 6px;gap:0}
   #film button{min-width:32px}

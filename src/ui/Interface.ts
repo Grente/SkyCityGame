@@ -4,6 +4,9 @@ import '@fontsource/cinzel/latin-600.css'
 import './style.css'
 
 const symbols:Record<string,string>={
+  code:'<path d="m7 7-5 5 5 5M17 7l5 5-5 5M14 4l-4 16"/>',
+  document:'<path d="M14 2H5v20h14V7l-5-5Zm0 0v6h5M8.5 12h7m-7 4h5"/>',
+  external:'<path d="M5 19 19 5M6 5h13v13"/>',
   map:'<path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3Zm6-3v15m6-12v15"/>',
   compass:'<circle cx="12" cy="12" r="9"/><path d="m16.5 7.5-2.8 6.2-6.2 2.8 2.8-6.2ZM10.3 10.3l3.4 3.4"/>',
   keyboard:'<rect x="1.5" y="5" width="21" height="14" rx="2"/><path d="M5 9h.3M8.5 9h.3M12 9h.3M15.5 9h.3M19 9h.3M5 12h.3M8.5 12h.3M12 12h.3M15.5 12h.3M19 12h.3M8 15h8"/>',
@@ -59,6 +62,12 @@ export function layout(){
     <div id="titleLinks"><button id="enter">${icon('fly')}自由探索</button><i></i>
     <button id="recap">${icon('play')}剧情回顾</button><i></i>
     <button id="options">${icon('settings')}设置</button></div>
+    <nav id="projectLinks" aria-label="项目资源">
+      <a href="https://github.com/Grente/SkyCityGame" target="_blank" rel="noopener noreferrer"
+        title="在新标签页查看 GitHub 项目源码">${icon('code')}项目源码${icon('external')}</a>
+      <a href="https://github.com/Grente/SkyCityGame/blob/main/docs/PRD.md" target="_blank" rel="noopener noreferrer"
+        title="在新标签页查看游戏开发提示词">${icon('document')}提示词${icon('external')}</a>
+    </nav>
   </section>
   <section id="story" aria-label="剧情模式">
     <button id="storyExit" aria-label="返回标题">${icon('prev')}<span>返回标题</span></button>
